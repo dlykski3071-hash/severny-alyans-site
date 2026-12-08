@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>3PL-логистика — Северный Альянс</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap"></noscript>
+<script>document.documentElement.className = 'js';</script>
+<style>
+:root { --bg: #0c0c0c; --bar: #1c1c1c; --accent: #3ec5ff; --text: #ececec; --muted: #a9adb2; --line: rgb(255 255 255 / .14);
+  --side: clamp(16px, 3.4vw, 48px); --out: cubic-bezier(.23, 1, .32, 1); }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { color-scheme: dark; scroll-behavior: smooth; background: var(--bg); scrollbar-color: #3a3d41 var(--bg); }
+body { background: var(--bg); color: var(--text); font: 400 17px/1.55 Onest, "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; overflow-x: hidden; }
+::selection { background: var(--accent); color: var(--bg); }
+a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.col { max-width: 1200px; margin: 0 auto; padding-left: var(--side); padding-right: var(--side); }
+.wide { max-width: 1560px; }
+
+header { background: var(--bar); border-bottom: 1px solid var(--line); position: relative; z-index: 5; }
+.bar { display: grid; grid-template-columns: 1fr auto auto; grid-template-areas: "brand phone cta" "menu menu menu"; align-items: center; gap: 8px 20px; width: 100%; padding-top: 9px; padding-bottom: 9px; }
+.brand { font-weight: 800; font-size: 19px; letter-spacing: -.02em; white-space: nowrap; }
+.bar .brand { grid-area: brand; justify-self: start; }
+.bar .phone { grid-area: phone; }
+.bar .btn { grid-area: cta; }
+.phone { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; transition: color .2s ease; }
+.burger { display: none; }
+
+.bar .menu { grid-area: menu; justify-self: start; display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; border: 1px solid rgb(255 255 255 / .09); border-radius: 11px; background: #141414; }
+.bar .menu a { position: relative; padding: 5px 13px; border-radius: 8px; font-size: 14.5px; font-weight: 500; color: var(--muted); white-space: nowrap;
+  transition: color .18s ease, background-color .18s ease; }
+.bar .menu a::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 1px; height: 2px; border-radius: 2px; background: var(--accent);
+  transform: scaleX(0); transition: transform .2s var(--out); }
+.bar .menu a[aria-current] { color: var(--text); background: #262a2e; }
+.bar .menu a[aria-current]::after { transform: scaleX(1); box-shadow: 0 1px 8px rgb(62 197 255 / .8); }
+.bar .menu a:focus-visible { color: var(--text); outline-offset: 0; }
+.bar .menu a:focus-visible::after { transform: scaleX(1); }
+
+.btn { display: inline-block; border: 1px solid var(--accent); border-radius: 9px; padding: 12px 26px; font-weight: 600; line-height: 1.35; text-align: center; white-space: nowrap;
+  box-shadow: 0 2px 14px rgb(62 197 255 / .3), inset 0 0 8px rgb(62 197 255 / .16);
+  transition: background-color .2s ease, box-shadow .2s ease, transform .14s var(--out); }
+.btn:focus-visible { background: rgb(62 197 255 / .16); }
+.btn:active { transform: scale(.97); }
+.bar .btn { padding: 7px 16px; font-size: 14.5px; }
+
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 48px var(--side); text-align: center; }
+h1 { font-size: clamp(28px, 5vw, 48px); font-weight: 800; line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; overflow-wrap: break-word; max-width: 100%; }
+main p { color: var(--muted); }
+@media (hover: hover) and (pointer: fine) {
+  .bar .menu a:hover { color: var(--text); background: #23272b; }
+  .bar .menu a:hover::after { transform: scaleX(1); }
+  .phone:hover { color: var(--accent); }
+  .btn:hover { background: rgb(62 197 255 / .16); box-shadow: 0 3px 24px rgb(62 197 255 / .65), inset 0 0 14px rgb(62 197 255 / .35); }
+}
+@media (min-width: 1200px) {
+  .bar .menu { flex-wrap: nowrap; }
+  .bar .menu a { padding-left: 11px; padding-right: 11px; }
+  .bar .menu a::after { left: 11px; right: 11px; }
+  .bar { grid-template-columns: auto 1fr auto auto; grid-template-areas: "brand menu phone cta"; gap: 22px; padding-top: 10px; padding-bottom: 10px; }
+  .bar .menu { justify-self: center; }
+}
+@media (max-width: 760px) {
+  .bar { grid-template-columns: 1fr auto; grid-template-areas: "brand burger" "phone cta" "menu menu"; gap: 7px 10px; padding-top: 8px; padding-bottom: 8px; }
+  .bar .brand { font-size: 18px; }
+  .bar .phone { justify-self: start; font-size: 15px; }
+  .bar .btn { padding: 7px 12px; font-size: 14px; }
+  .bar .menu { justify-self: stretch; }
+  .js .bar .menu { flex-direction: column; flex-wrap: nowrap; }
+  .bar .menu a { padding: 5px 10px; font-size: 14px; }
+  .js .bar .menu a { padding: 10px 12px; font-size: 16px; }
+  .bar .menu a::after { left: 12px; right: auto; width: 28px; bottom: 5px; transform-origin: left; }
+  /* без скрипта меню остаётся раскрытым списком */
+  .js .burger { display: inline-flex; grid-area: burger; align-items: center; gap: 9px; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 9px;
+    background: #141414; color: var(--text); justify-self: end; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: transform .14s var(--out), border-color .18s ease; }
+  .burger:active { transform: scale(.97); }
+  .burger i { width: 14px; height: 8px; border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
+  .burger[aria-expanded="true"] { border-color: var(--accent); }
+  .js .bar .menu { position: absolute; top: 100%; left: var(--side); right: var(--side); margin-top: 6px; background: var(--bar); border-color: var(--line);
+    box-shadow: 0 18px 40px rgb(0 0 0 / .6); visibility: hidden; opacity: 0; transform: translateY(-6px);
+    transition: opacity .16s var(--out), transform .16s var(--out), visibility 0s .16s; }
+  .js .bar .menu.open { visibility: visible; opacity: 1; transform: none; transition: opacity .2s var(--out), transform .2s var(--out); }
+}
+@media (max-width: 359px) {
+  .bar .phone { font-size: 14px; }
+  .bar .btn { padding: 7px 9px; font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="col wide bar">
+    <a class="brand" href="../index.html">Северный Альянс</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Меню</button>
+    <nav class="menu" id="menu">
+      <a href="../index.html">Главная</a>
+      <a href="../gruzoperevozki.html">Грузоперевозки</a>
+      <a href="../sklady.html">Склады</a>
+      <a href="../geografiya.html">География</a>
+      <a href="../o-kompanii.html">О компании и контакты</a>
+    </nav>
+    <a class="phone" href="tel:+79899936055">8 (989) 993-60-55</a>
+    <a class="btn" href="../index.html#zayavka">Оформить заявку</a>
+  </div>
+</header>
+
+<main>
+  <h1>3PL-логистика</h1>
+  <p>страница в разработке</p>
+</main>
+
+<script>
+(function () {
+  var button = document.querySelector('.burger'), menu = document.getElementById('menu');
+  function set(open) { button.setAttribute('aria-expanded', open); menu.classList.toggle('open', open); }
+  button.addEventListener('click', function () { set(button.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) { if (!button.contains(e.target) && !menu.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('open')) { set(false); button.focus(); }
+  });
+})();
+</script>
+</body>
+</html>
